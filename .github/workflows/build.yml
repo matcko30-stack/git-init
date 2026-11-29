@@ -1,0 +1,38 @@
+# Автоматичне збирання та тестування на Linux (GCC) і Windows (MSVC)
+name: Збирання та тести
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux (GCC)
+            os: ubuntu-24.04
+          - name: Windows (MSVC)
+            os: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Конфігурування CMake
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Збирання
+        run: cmake --build build --config Release --parallel
+
+      - name: Тести
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Демонстраційний сценарій
+        shell: bash
+        run: |
+          exe=$(find build -type f \( -name event_manager -o -name event_manager.exe \) | head -n 1)
+          "$exe" --demo

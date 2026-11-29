@@ -17,6 +17,9 @@ add_library(sqlite3 STATIC ${sqlite3_src_SOURCE_DIR}/sqlite3.c)
 target_include_directories(sqlite3 SYSTEM PUBLIC ${sqlite3_src_SOURCE_DIR})
 target_compile_definitions(sqlite3 PUBLIC SQLITE_THREADSAFE=1 PRIVATE SQLITE_DEFAULT_FOREIGN_KEYS=1)
 set_target_properties(sqlite3 PROPERTIES POSITION_INDEPENDENT_CODE ON)
+# На Linux/macOS SQLite потребує бібліотек потоків і динамічного завантаження
+find_package(Threads REQUIRED)
+target_link_libraries(sqlite3 PUBLIC Threads::Threads ${CMAKE_DL_LIBS})
 
 # ---------------------------------------------------------------- sqlite_orm
 # Header-only ORM для C++. Власний CMake бібліотеки не використовуємо,
