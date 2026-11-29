@@ -8,6 +8,11 @@ add_library(eventdb STATIC
     common/DateUtils.cpp
     model/Enums.cpp
     model/Models.cpp
+    db/StorageSchema.h
+    db/Database.cpp
+    db/SqliteEventRepository.cpp
+    db/SqliteRegistrationRepository.cpp
 )
 target_include_directories(eventdb PUBLIC ${PROJECT_SOURCE_DIR}/include)
-target_link_libraries(eventdb PRIVATE eventmgr_options)
+# sqlite_orm/SQLite — приватні залежності: публічні заголовки їх не містять
+target_link_libraries(eventdb PRIVATE sqlite_orm eventmgr_options)
