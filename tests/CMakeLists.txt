@@ -2,7 +2,7 @@
 add_executable(event_tests
     test_smoke.cpp
 )
-target_link_libraries(event_tests PRIVATE eventdb eventmgr_options GTest::gtest_main)
+target_link_libraries(event_tests PRIVATE eventcore eventmgr_options GTest::gtest_main)
 
 include(GoogleTest)
 gtest_discover_tests(event_tests
