@@ -1,6 +1,12 @@
-# Модульні тести на GoogleTest
+# Модульні тести на GoogleTest.
+# Кожен тест створює власну файлову тестову БД з контрольованими даними.
 add_executable(event_tests
-    test_smoke.cpp
+    TestFixture.h
+    test_business_rules.cpp
+    test_patterns.cpp
+    test_repository.cpp
+    test_transactions.cpp
+    test_errors_reports.cpp
 )
 target_link_libraries(event_tests PRIVATE eventcore eventmgr_options GTest::gtest_main)
 
